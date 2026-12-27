@@ -70,3 +70,22 @@ A3 SQL By Week (1..4)
 
 Max absolute diff overall: 0.0000 pp | by city: 0.0000 pp
 ```
+
+## A4. Stakeholders
+
+### Interest vs. Influence Grid
+
+| Quadrant | Roles | Quadrant Action |
+| :--- | :--- | :--- |
+| **Manage Closely** (High Interest, High Influence) | Regional operations director | Engage closely, align on SLA targets, and review bottleneck actions weekly |
+| **Keep Satisfied** (Low Interest, High Influence) | Finance | Share concise INR cost/penalty hypotheses and keep informed without daily noise |
+| **Keep Informed** (High Interest, Low Influence) | City operations heads, Dark-store managers | Share clear city/cluster/hour compliance views and practical store-level checklists |
+| **Monitor / Maintain** (Low Interest, Low Influence) | Data team | Maintain reproducible SQL/pandas scripts, data checks, and versioned outputs |
+
+### Ask / Need / Build (Director's Request)
+
+| Ask | Need | Build |
+| :--- | :--- | :--- |
+| Identify why 10-minute delivery compliance is falling in Mumbai and Bengaluru and where the biggest misses sit | A verified baseline, segment breakdown, and top 3 bottleneck hypotheses across cities, clusters, hours, and categories | Reproducible SQLite + pandas SLA diagnostic pipeline, `dashboard_spec.md` (5 worksheets, City filter, Top-N parameter), and an operations memo |
+
+**Need sentence:** The regional operations director needs to review SLA compliance and top bottleneck rankings weekly so that Mumbai and Bengaluru can recover toward the 90% target.
