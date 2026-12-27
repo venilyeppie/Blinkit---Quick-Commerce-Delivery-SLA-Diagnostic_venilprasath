@@ -89,3 +89,18 @@ Max absolute diff overall: 0.0000 pp | by city: 0.0000 pp
 | Identify why 10-minute delivery compliance is falling in Mumbai and Bengaluru and where the biggest misses sit | A verified baseline, segment breakdown, and top 3 bottleneck hypotheses across cities, clusters, hours, and categories | Reproducible SQLite + pandas SLA diagnostic pipeline, `dashboard_spec.md` (5 worksheets, City filter, Top-N parameter), and an operations memo |
 
 **Need sentence:** The regional operations director needs to review SLA compliance and top bottleneck rankings weekly so that Mumbai and Bengaluru can recover toward the 90% target.
+
+
+## B1. By Time of Day (SQL)
+- Buckets cleaned, delivered orders (`delivery_minutes > 10` = late, `<= 10` = on time) using integer `STRFTIME('%H', order_ts)` in `sql/b1_time_of_day.sql`.
+- Check the `Other` row in your printout: if any orders sit outside `07:00–23:59`, note that bucket explicitly rather than hiding it.
+
+```text
+B1 SQL By Day-Part
+ day_part  orders  late_orders  compliance_pct
+  Morning    3509          274           92.19
+   Midday    3253          240           92.62
+Afternoon    3739          268           92.83
+  Evening    7387         2197           70.26
+    Night    1884          134           92.89
+  ```  
