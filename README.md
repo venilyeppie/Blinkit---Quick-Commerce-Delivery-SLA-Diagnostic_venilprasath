@@ -121,3 +121,28 @@ Bengaluru    HSR Layout    2475          284           88.53          11.47     
    Mumbai        Powai    2460          402           83.66          16.34          3
    Mumbai        Bandra    2487          405           83.72          16.28          4
 ```
+
+
+## B3. By Category (pandas)
+- Computed SLA compliance (`<= 10` min) per product category in `analysis.py`, then tested the two weakest categories (`Fruits & Vegetables` and `Ice Cream & Frozen`) with `pivot_table` across `city` and `Evening (19-21)` vs. `Other hours`.
+- Verified all three SQLite cross-checks (`b3_verify_1_categories.sql`, `b3_verify_2_city_split.sql`, and `b3_verify_3_evening_split.sql`) against `orders_clean`; results matched the `pandas` output.
+
+```text
+B3 pandas By Category (worst to best)
+category                   orders  late_orders  compliance_pct
+Fruits & Vegetables          3874          772           80.07
+Ice Cream & Frozen           2387          404           83.07
+Personal Care & Household    1877          285           84.82
+Grocery & Staples            5429          784           85.56
+Dairy & Bakery               2912          409           85.95
+Snacks & Beverages           3293          459           86.06
+
+B3 Weakest Two Categories: City Split (compliance_pct)
+category             Bengaluru  Mumbai
+Fruits & Vegetables      85.99   74.34
+Ice Cream & Frozen       81.89   84.23
+
+B3 Weakest Two Categories: Evening (19-21) vs Other Hours (compliance_pct)
+category             Evening (19-21)  Other hours
+Fruits & Vegetables            61.35        88.77
+Ice Cream & Frozen             72.34        93.67
