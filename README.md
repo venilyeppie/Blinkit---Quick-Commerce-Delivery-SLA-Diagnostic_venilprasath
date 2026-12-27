@@ -93,7 +93,7 @@ Max absolute diff overall: 0.0000 pp | by city: 0.0000 pp
 
 ## B1. By Time of Day (SQL)
 - Buckets cleaned, delivered orders (`delivery_minutes > 10` = late, `<= 10` = on time) using integer `STRFTIME('%H', order_ts)` in `sql/b1_time_of_day.sql`.
-- Check the `Other` row in your printout: if any orders sit outside `07:00–23:59`, note that bucket explicitly rather than hiding it.
+- all 19,772 delivered orders fall within 07:00–23:59.
 
 ```text
 B1 SQL By Day-Part
