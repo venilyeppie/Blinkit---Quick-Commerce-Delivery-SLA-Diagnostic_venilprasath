@@ -104,3 +104,20 @@ Afternoon    3739          268           92.83
   Evening    7387         2197           70.26
     Night    1884          134           92.89
   ```  
+
+
+  ## B2. By Dark-Store Cluster (SQL)
+- Uses a `cluster_stats` CTE and `DENSE_RANK() OVER (PARTITION BY city ORDER BY late_rate DESC, late_orders DESC)` in `sql/b2_cluster_rank.sql` so rank `1` is the worst late rate inside each city; `cluster ASC` was removed from `ORDER BY` since no clusters tied on late rate or late orders.
+
+```text
+B2 SQL By Cluster Rank
+     city       cluster  orders  late_orders  compliance_pct  late_rate_pct  city_rank
+Bengaluru    Whitefield    2478          633           74.46          25.54          1
+Bengaluru   Koramangala    2473          289           88.31          11.69          2
+Bengaluru   Indiranagar    2399          276           88.50          11.50          3
+Bengaluru    HSR Layout    2475          284           88.53          11.47          4
+   Mumbai  Lower Parel    2534          420           83.43          16.57          1
+   Mumbai  Andheri West    2466          404           83.62          16.38          2
+   Mumbai        Powai    2460          402           83.66          16.34          3
+   Mumbai        Bandra    2487          405           83.72          16.28          4
+```
