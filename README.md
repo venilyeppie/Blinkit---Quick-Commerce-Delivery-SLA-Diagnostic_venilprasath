@@ -153,7 +153,7 @@ Ice Cream & Frozen             72.34        93.67
 - Formula: `excess_late_orders = late_orders - (orders * overall_late_rate)`, where `overall_late_rate = 3,113 / 19,772` (`15.74%`).
 - Selected the largest `excess_late_orders` segment from each family (`day_part`, `cluster`, and `city_x_category`), then ranked those three.
 
-| Rank | Family | Segment | Orders | Compliance | Excess Late Orders | Pattern (1 sentence) | Hypothesis |
+| Rank | Family | Segment | Orders | Compliance | Excess Late Orders | Pattern | Hypothesis |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | 1 | Day-part | `Evening (19-21)` | 7,387 | 70.26% | 1,033.95 | Evening carries the highest order volume and by far the most excess late orders, while every other day-part is negative. | Rider shortages and peak traffic congestion during 19:00–21:00 slow dispatch and last-mile drops. |
 | 2 | Cluster | `Whitefield` | 2,478 | 74.46% | 242.85 | Whitefield is the only Bengaluru cluster with positive excess late orders and trails every other dark-store cluster. | Store-level picking bottlenecks or under-allocated riders in Whitefield push deliveries past 10 minutes. |
