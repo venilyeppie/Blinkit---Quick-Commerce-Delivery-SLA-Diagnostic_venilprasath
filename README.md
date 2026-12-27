@@ -146,3 +146,57 @@ B3 Weakest Two Categories: Evening (19-21) vs Other Hours (compliance_pct)
 category             Evening (19-21)  Other hours
 Fruits & Vegetables            61.35        88.77
 Ice Cream & Frozen             72.34        93.67
+```
+
+
+## B4. Top 3 Bottleneck Patterns
+- Formula: `excess_late_orders = late_orders - (orders * overall_late_rate)`, where `overall_late_rate = 3,113 / 19,772` (`15.74%`).
+- Selected the largest `excess_late_orders` segment from each family (`day_part`, `cluster`, and `city_x_category`), then ranked those three.
+
+| Rank | Family | Segment | Orders | Compliance | Excess Late Orders | Pattern (1 sentence) | Hypothesis |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| 1 | Day-part | `Evening (19-21)` | 7,387 | 70.26% | 1,033.95 | Evening carries the highest order volume and by far the most excess late orders, while every other day-part is negative. | Rider shortages and peak traffic congestion during 19:00–21:00 slow dispatch and last-mile drops. |
+| 2 | Cluster | `Whitefield` | 2,478 | 74.46% | 242.85 | Whitefield is the only Bengaluru cluster with positive excess late orders and trails every other dark-store cluster. | Store-level picking bottlenecks or under-allocated riders in Whitefield push deliveries past 10 minutes. |
+| 3 | City x Category | `Mumbai x Fruits & Vegetables` | 1,968 | 74.34% | 195.15 | Mumbai fresh produce accounts for the bulk of category-level excess delays, whereas Bengaluru Fruits & Vegetables is negative. | Weighing, bagging, and quality checks on loose produce in Mumbai dark stores add prep time during busy windows. |
+
+```text
+B4 Overall late rate: 15.74%
+
+B4 Day-Part Excess Late Orders
+segment            orders  late_orders  compliance_pct  excess_late_orders
+Evening (19-21)      7387         2197           70.26             1033.95
+Night (22-23)        1884          134           92.89             -162.63
+Midday (11-14)       3253          240           92.62             -272.17
+Morning (07-10)      3509          274           92.19             -278.47
+Afternoon (15-18)    3739          268           92.83             -320.69
+
+B4 Cluster Excess Late Orders
+segment            orders  late_orders  compliance_pct  excess_late_orders
+Whitefield           2478          633           74.46              242.85
+Lower Parel          2534          420           83.43               21.03
+Andheri West         2466          404           83.62               15.74
+Powai                2460          402           83.66               14.69
+Bandra               2487          405           83.72               13.43
+Koramangala          2473          289           88.31             -100.36
+Indiranagar          2399          276           88.50             -101.71
+HSR Layout           2475          284           88.53             -105.68
+
+B4 City x Category Excess Late Orders (Top 10)
+segment                                orders  late_orders  compliance_pct  excess_late_orders
+Mumbai x Fruits & Vegetables             1968          505           74.34              195.15
+Bengaluru x Ice Cream & Frozen           1176          213           81.89               27.84
+Mumbai x Ice Cream & Frozen              1211          191           84.23                0.33
+Bengaluru x Dairy & Bakery               1451          225           84.49               -3.45
+Mumbai x Personal Care & Household        934          143           84.69               -4.05
+Bengaluru x Personal Care & Household     943          142           84.94               -6.47
+Bengaluru x Grocery & Staples            2704          404           85.06              -21.73
+Bengaluru x Snacks & Beverages           1645          231           85.96              -28.00
+Mumbai x Snacks & Beverages              1648          228           86.17              -31.47
+Bengaluru x Fruits & Vegetables          1906          267           85.99              -33.09
+
+B4 Top 3 Bottlenecks (1 per family)
+rank  family           segment                       orders  late_orders  compliance_pct  excess_late_orders
+   1  day_part         Evening (19-21)                 7387         2197           70.26             1033.95
+   2  cluster          Whitefield                      2478          633           74.46              242.85
+   3  city_x_category  Mumbai x Fruits & Vegetables    1968          505           74.34              195.15
+```   
