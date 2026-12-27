@@ -34,4 +34,39 @@
 delivered_orders: 19772
 exact_10_0_orders: 173
 compliance_`<= 10`: 16659/19772 = 84.26%
-compliance_`< 10`: 16486/19772 = 83.38%
+compliance_`< 10`: 16486/19772 = 83.38% 
+```
+
+## A3. Baseline in SQL and pandas
+- Loaded `orders_clean.csv` into SQLite (`qc.db`) and executed `sql/a3_overall.sql`, `sql/a3_by_city.sql`, and `sql/a3_by_week.sql`.
+- `STRFTIME('%W', order_ts)` returns weeks `44` to `47`, mapped here to `week_no` `1` to `4` (2 to 29 Nov 2026).
+- Reproduced overall and by-city SLA compliance (`<= 10` minutes) in `analysis.py` using `pandas`; SQL and `pandas` match (`0.00` pp difference).
+
+```text
+A3 SQL Overall
+ delivered_orders  on_time_orders  compliance_pct
+            19772           16659           84.26
+
+A3 pandas Overall
+ delivered_orders  on_time_orders  compliance_pct
+            19772           16659           84.26
+
+A3 SQL By City
+     city  delivered_orders  on_time_orders  compliance_pct
+Bengaluru              9825            8343           84.92
+   Mumbai              9947            8316           83.60
+
+A3 pandas By City
+     city  delivered_orders  on_time_orders  compliance_pct
+Bengaluru              9825            8343           84.92
+   Mumbai              9947            8316           83.60
+
+A3 SQL By Week (1..4)
+ iso_week_no  week_no  delivered_orders  on_time_orders  compliance_pct
+          44        1              4936            4270           86.51
+          45        2              4960            4242           85.52
+          46        3              4935            4132           83.73
+          47        4              4941            4015           81.26
+
+Max absolute diff overall: 0.0000 pp | by city: 0.0000 pp
+```
