@@ -216,3 +216,15 @@ Mumbai x Fruits & Vegetables             All other categories in Mumbai  1968   
 Ice Cream & Frozen vs Grocery & Staples  All hours                       2387   5429     7.773      7.543   0.230  0.067      0.098       0.361          False
 Ice Cream & Frozen vs Grocery & Staples  Outside Evening (19-21)         1201   3441     6.672      6.782  -0.110  0.069     -0.245       0.024           True
 ```
+
+
+## C1. Five Worksheets
+
+| Worksheet | Question Answered | Chart Type | Columns Shelf | Rows Shelf | Marks (Colour) | Filters | Values the View Shows |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| 1. Compliance KPI | Is overall SLA compliance (<= 10 min) meeting the 90.0% target? | KPI / BAN (Text) | (None) | `AGG(Compliance %)` | Target status: Green (`>= 90.0%`), Red (`< 90.0%`) | `status = 'delivered'`, `delivery_minutes IS NOT NULL` | `84.26%` compliance (`16,659` on-time / `3,113` late of `19,772` orders; `-5.74 pp` vs. `90.0%` target) |
+| 2. Compliance by Week | How has SLA compliance trended across weeks 1–4? | Line Chart | `ATTR(week_no)` (Discrete) | `AGG(Compliance %)` | Reference/threshold line at `90.0%`; optional trend color | `status = 'delivered'`, `delivery_minutes IS NOT NULL` | `Week 1 (ISO 44)` `86.51%` (`4,270` / `4,936`), `Week 2 (ISO 45)` `85.52%` (`4,242` / `4,960`), `Week 3 (ISO 46)` `83.73%` (`4,132` / `4,935`), `Week 4 (ISO 47)` `81.26%` (`4,015` / `4,941`) |
+| 3. Compliance by Day-Part | Which time-of-day windows miss the 90.0% SLA target? | Horizontal Bar Chart | `AGG(Compliance %)` | `day_part` (Sorted asc) | Target status: Green (`>= 90.0%`), Red (`< 90.0%`) | `status = 'delivered'`, `delivery_minutes IS NOT NULL` | `Evening (19-21)` `70.26%` (`2,197` late / `7,387`), `Morning (07-10)` `92.19%` (`274` / `3,509`), `Midday (11-14)` `92.62%` (`240` / `3,253`), `Afternoon (15-18)` `92.83%` (`268` / `3,739`), `Night (22-23)` `92.89%` (`134` / `1,884`) |
+| 4. Compliance by Cluster | Which dark-store clusters fall below the 90.0% target? | Horizontal Bar Chart | `AGG(Compliance %)` | `cluster` (Sorted asc) | `Compliance >= 0.90` -> Green (`>= 90.0%`), Red (`< 90.0%`) | `status = 'delivered'`, `delivery_minutes IS NOT NULL` | `Whitefield` `74.46%` (`633` late / `2,478`), `Lower Parel` `83.43%` (`420` / `2,534`), `Andheri West` `83.62%` (`404` / `2,466`), `Powai` `83.66%` (`402` / `2,460`), `Bandra` `83.72%` (`405` / `2,487`), `Koramangala` `88.31%` (`289` / `2,473`), `Indiranagar` `88.50%` (`276` / `2,399`), `HSR Layout` `88.53%` (`284` / `2,475`) |
+| 5. Compliance by Category | Which product categories have the lowest SLA compliance? | Horizontal Bar Chart | `AGG(Compliance %)` | `category` (Sorted asc) | Target status: Green (`>= 90.0%`), Red (`< 90.0%`) | `status = 'delivered'`, `delivery_minutes IS NOT NULL` | `Fruits & Vegetables` `80.07%` (`772` late / `3,874`), `Ice Cream & Frozen` `83.07%` (`404` / `2,387`), `Personal Care & Household` `84.82%` (`285` / `1,877`), `Grocery & Staples` `85.56%` (`784` / `5,429`), `Dairy & Bakery` `85.95%` (`409` / `2,912`), `Snacks & Beverages` `86.06%` (`459` / `3,293`) |
+```
