@@ -152,6 +152,7 @@ Ice Cream & Frozen             72.34        93.67
 ## B4. Top 3 Bottleneck Patterns
 - Formula: `excess_late_orders = late_orders - (orders * overall_late_rate)`, where `overall_late_rate = 3,113 / 19,772` (`15.74%`).
 - Selected the largest `excess_late_orders` segment from each family (`day_part`, `cluster`, and `city_x_category`), then ranked those three.
+- - Verified all three SQLite cross-checks (`b4_verify_1_dayparts.sql`, `b4_verify_2_clusters.sql`, and `b4_verify_3_city_category.sql`) against `orders_clean` in `qc.db`; results matched the `pandas` output.
 
 | Rank | Family | Segment | Orders | Compliance | Excess Late Orders | Pattern | Hypothesis |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
