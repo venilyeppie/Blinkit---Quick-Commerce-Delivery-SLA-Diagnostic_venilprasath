@@ -200,4 +200,18 @@ rank  family           segment                       orders  late_orders  compli
    1  day_part         Evening (19-21)                 7387         2197           70.26             1033.95
    2  cluster          Whitefield                      2478          633           74.46              242.85
    3  city_x_category  Mumbai x Fruits & Vegetables    1968          505           74.34              195.15
-```   
+```
+
+
+## B5. Evidence Check (Mean-Minute Gap & 95% CI)
+- Formulas: `gap = mean_minutes(segment) - mean_minutes(comparison)`, `SE = sqrt(s1^2/n1 + s2^2/n2)` (sample `ddof=1`), `95% CI = gap ± 1.96 * SE`.
+- Verified sample sizes (`n1`, `n2`), group means (`mean_seg`, `mean_comp`), and `gap` values with SQLite (`b5_verify_evidence_checks.sql`) against `orders_clean`; results matched the `pandas` output (with a `0.001` rounding difference on Whitefield: `1.341` in SQLite vs. `1.342` in `pandas`).
+
+```text
+B5 Evidence Checks (mean-minute gap & 95% CI)
+check                                  comparison                         n1     n2  mean_seg  mean_comp     gap     se  ci_95_low  ci_95_high  includes_zero
+Evening (19-21)                        All other day-parts              7387  12385     8.981      6.904   2.077  0.039      2.001       2.153          False
+Whitefield                             All other clusters               2478  17294     8.853      7.512   1.342  0.055      1.233       1.450          False
+Mumbai x Fruits & Vegetables           All other categories in Mumbai   1968   7979     8.757      7.431   1.326  0.064      1.201       1.451          False
+Ice Cream & Frozen vs Grocery & Staples All hours                       2387   5429     7.773      7.543   0.230  0.067      0.098       0.361          False
+Ice Cream & Frozen vs Grocery & Staples Outside Evening (19-21)       1201   3441     6.672      6.782  -0.110  0.069     -0.245       0.024          True
