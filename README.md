@@ -247,3 +247,19 @@ Ice Cream & Frozen vs Grocery & Staples  Outside Evening (19-21)         1201   
   [Excess Late Orders] = SUM(IF [delivery_minutes] > 10 THEN 1 ELSE 0 END)
                          - (COUNT([order_id]) * {FIXED : AVG(IF [delivery_minutes] > 10 THEN 1.0 ELSE 0.0 END)})
   ```                       
+
+## C3. Layout and Refresh
+
+### Placement Order (1200 x 768 Canvas)
+
+1. **Header + City filter + Top-N parameter** — Top bar (`0, 0, 1200, 64`). Lets users filter all charts before reading the numbers.
+2. **Compliance KPI (`84.26%` vs `90.0%` target)** — Top-left (`0, 64, 300, 220`). Shows the main SLA gap (`-5.74 pp`) first.
+3. **Compliance by Week (Weeks 1–4)** — Top-right (`300, 64, 900, 220`). Shows the 4-week drop (`86.51%` to `81.26%`) next to the KPI.
+4. **Compliance by Day-Part** — Mid-left (`0, 284, 600, 260`). Highlights the biggest delay driver (`Evening 19-21` at `70.26%`).
+5. **Compliance by Cluster (Top-N)** — Mid-right (`600, 284, 600, 260`). Places location delays (`Whitefield` at `74.46%`) beside time delays.
+6. **Compliance by Category** — Bottom strip (`0, 544, 1200, 224`). Shows category mix (`Fruits & Vegetables` at `80.07%`) last.
+
+### Refresh Frequency
+
+- **Recommended:** Daily batch refresh (for example, `06:00 IST` after prior-day `orders_clean` reconciliation).
+- **Why not real-time:** Streaming updates add warehouse compute and query costs that are unnecessary for a daily/weekly SLA review dashboard.
