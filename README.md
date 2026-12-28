@@ -227,4 +227,23 @@ Ice Cream & Frozen vs Grocery & Staples  Outside Evening (19-21)         1201   
 | 3. Compliance by Day-Part | Which time-of-day windows miss the 90.0% SLA target? | Horizontal Bar Chart | `AGG(Compliance %)` | `day_part` (Sorted asc) | Target status: Green (`>= 90.0%`), Red (`< 90.0%`) | `status = 'delivered'`, `delivery_minutes IS NOT NULL` | `Evening (19-21)` `70.26%` (`2,197` late / `7,387`), `Morning (07-10)` `92.19%` (`274` / `3,509`), `Midday (11-14)` `92.62%` (`240` / `3,253`), `Afternoon (15-18)` `92.83%` (`268` / `3,739`), `Night (22-23)` `92.89%` (`134` / `1,884`) |
 | 4. Compliance by Cluster | Which dark-store clusters fall below the 90.0% target? | Horizontal Bar Chart | `AGG(Compliance %)` | `cluster` (Sorted asc) | `Compliance >= 0.90` -> Green (`>= 90.0%`), Red (`< 90.0%`) | `status = 'delivered'`, `delivery_minutes IS NOT NULL` | `Whitefield` `74.46%` (`633` late / `2,478`), `Lower Parel` `83.43%` (`420` / `2,534`), `Andheri West` `83.62%` (`404` / `2,466`), `Powai` `83.66%` (`402` / `2,460`), `Bandra` `83.72%` (`405` / `2,487`), `Koramangala` `88.31%` (`289` / `2,473`), `Indiranagar` `88.50%` (`276` / `2,399`), `HSR Layout` `88.53%` (`284` / `2,475`) |
 | 5. Compliance by Category | Which product categories have the lowest SLA compliance? | Horizontal Bar Chart | `AGG(Compliance %)` | `category` (Sorted asc) | Target status: Green (`>= 90.0%`), Red (`< 90.0%`) | `status = 'delivered'`, `delivery_minutes IS NOT NULL` | `Fruits & Vegetables` `80.07%` (`772` late / `3,874`), `Ice Cream & Frozen` `83.07%` (`404` / `2,387`), `Personal Care & Household` `84.82%` (`285` / `1,877`), `Grocery & Staples` `85.56%` (`784` / `5,429`), `Dairy & Bakery` `85.95%` (`409` / `2,912`), `Snacks & Beverages` `86.06%` (`459` / `3,293`) |
-```
+
+
+## C2. Interactivity
+
+### 1. Global City Filter
+- **Field:** `city` (`All`, `Bengaluru`, `Mumbai`)
+- **Control Type:** Single-value dropdown (with `(All)` option enabled)
+- **Scope:** *Apply to Worksheets → All Using This Data Source* (updates all 5 worksheets: Compliance KPI, Compliance by Week, Compliance by Day-Part, Compliance by Cluster, and Compliance by Category).
+- **Default State:** `(All)` (shows all `19,772` delivered orders across both cities).
+
+### 2. Top-N Parameter (Cluster Chart)
+- **Parameter Name:** `Top N Clusters`
+- **Data Type:** Integer
+- **Current Value:** `5`
+- **Allowable Values:** Range — Minimum `3`, Maximum `8`, Step size `1`
+- **Implementation:** Applied as a *Top* filter on `cluster` in **Worksheet 4 (`Compliance by Cluster`)**, using the calculated field:
+  ```text
+  [Excess Late Orders] = SUM(IF [delivery_minutes] > 10 THEN 1 ELSE 0 END)
+                         - (COUNT([order_id]) * {FIXED : AVG(IF [delivery_minutes] > 10 THEN 1.0 ELSE 0.0 END)})
+  ```                       
