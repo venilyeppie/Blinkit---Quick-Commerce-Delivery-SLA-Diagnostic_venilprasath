@@ -274,3 +274,55 @@ Ice Cream & Frozen vs Grocery & Staples  Outside Evening (19-21)         1201   
 3. Data quality issues (duplicates, negative or weird values, missing times).
 4. Three headline SLA numbers with the exact code used.
 5. Questions to ask the data owner.
+
+
+
+## D2. Audit a draft
+
+1. **Wrong total orders**
+   * Claim: "20,702 orders from 2 to 29 November 2026."
+   * Reality: There are **20,432** orders (19,772 delivered, 660 cancelled). The dates are right.
+   * Proof: `df.shape[0]`
+   * Error type: Hallucinated figure
+
+2. **Wrong Mumbai count**
+   * Claim: "Mumbai delivered 3,380 orders."
+   * Reality: Mumbai actually delivered **9,947** orders.
+   * Proof: `df[(df["city"] == "Mumbai") & (df["status"] == "delivered")].shape[0]`
+   * Error type: Wrong count
+
+3. **Made-up satisfaction score**
+   * Claim: "Average customer satisfaction is 4.2 out of 5."
+   * Reality: There is **no rating or satisfaction column** in the file, so this cannot be calculated.
+   * Proof: `df.columns.tolist()`
+   * Error type: Fabricated metric
+
+4. **Average hides late orders**
+   * Claim: "Average delivery is 7.7 minutes, so almost every order is on time."
+   * Reality: Even though the average is 7.68 min, only **84.26%** are on time—**15.74%** (3,113 orders) are still late.
+   * Proof: `(df[df["status"] == "delivered"]["delivery_minutes"] <= 10).mean() * 100`
+   * Error type: Misinterpretation
+
+5. **Wrong fastest delivery**
+   * Claim: "The fastest delivery took 1.0 minute, a new record."
+   * Reality: The fastest delivery is **2.6 minutes**, and there is no past data to call it a record.
+   * Proof: `df[df["status"] == "delivered"]["delivery_minutes"].min()`
+   * Error type: Wrong figure
+
+6. **Wrong math on the drop**
+   * Claim: "Compliance fell from 86.5% to 81.3%, a 12-point drop."
+   * Reality: `86.51% - 81.26%` is a **5.25-point drop**, not 12 points.
+   * Proof: `wk.loc[4, "compliance_pct"] - wk.loc[1, "compliance_pct"]`
+   * Error type: Arithmetic error
+
+7. **Guessing the cause**
+   * Claim: "Late deliveries are caused by a shortage of riders."
+   * Reality: There is **no rider or staffing data** in the file, so you cannot prove that.
+   * Proof: `df.columns.tolist()`
+   * Error type: Unsupported causal inference
+
+8. **Overreacting without proof**
+   * Claim: "Delays are skyrocketing everywhere, so close the worst cluster."
+   * Reality: Compliance varies by cluster (`74.46%` to `88.53%`), and there is **no revenue or cost data** to justify closing a cluster.
+   * Proof: `df[df["status"] == "delivered"].groupby("cluster")["delivery_minutes"].apply(lambda s: (s <= 10).mean() * 100).sort_values()`
+   * Error type: Unsupported recommendation
