@@ -326,3 +326,19 @@ Ice Cream & Frozen vs Grocery & Staples  Outside Evening (19-21)         1201   
    * Reality: Compliance varies by cluster (`74.46%` to `88.53%`), and there is **no revenue or cost data** to justify closing a cluster.
    * Proof: `df[df["status"] == "delivered"].groupby("cluster")["delivery_minutes"].apply(lambda s: (s <= 10).mean() * 100).sort_values()`
    * Error type: Unsupported recommendation
+
+
+## D3. Reusable pipeline
+
+=== A1 RECONCILIATION ===
+Raw rows: 20702 | Clean rows: 20432 | Diff: -270
+Raw status: delivered=20034, cancelled=668
+Clean status: delivered=19772, cancelled=660
+Delivered with non-null delivery_minutes: 19772
+
+=== A3 COMPLIANCE SUMMARY ===
+Overall SLA (<= 10m): 84.26% (16659/19772)
+By city:
+  Bengaluru: 84.92% (8343/9825)
+  Mumbai: 83.60% (8316/9947)
+Worst cluster: Whitefield (74.46%)
