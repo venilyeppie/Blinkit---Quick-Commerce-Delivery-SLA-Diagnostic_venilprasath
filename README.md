@@ -259,7 +259,18 @@ Ice Cream & Frozen vs Grocery & Staples  Outside Evening (19-21)         1201   
 5. **Compliance by Cluster (Top-N)** — Mid-right (`600, 284, 600, 260`). Places location delays (`Whitefield` at `74.46%`) beside time delays.
 6. **Compliance by Category** — Bottom strip (`0, 544, 1200, 224`). Shows category mix (`Fruits & Vegetables` at `80.07%`) last.
 
-### Refresh Frequency
 
-- **Recommended:** Daily batch refresh (for example, `06:00 IST` after prior-day `orders_clean` reconciliation).
-- **Why not real-time:** Streaming updates add warehouse compute and query costs that are unnecessary for a daily/weekly SLA review dashboard.
+## D1. First-read prompt
+
+**Task:** Do a first check of `orders_raw.csv` for our Blinkit 10-minute delivery SLA project.
+
+**Context:** Columns are `order_id`, `customer_id`, `store_id`, `order_ts` (date/time), `category`, `items` (number), `order_value_inr`, `distance_km`, `delivery_minutes`, `status` (such as delivered, cancelled, returned), `city`, and `cluster`. An order is on time if `delivery_minutes <= 10` and `status == 'delivered'`.
+
+**Constraints:** Use only these columns. Run code for every number—do not guess or do math in your head. Write down any assumptions clearly. If a number cannot be calculated from the file, say so.
+
+**Format:**
+1. Row count, column count, and date range.
+2. Quick profile of each column (data type, missing values, unique counts).
+3. Data quality issues (duplicates, negative or weird values, missing times).
+4. Three headline SLA numbers with the exact code used.
+5. Questions to ask the data owner.
