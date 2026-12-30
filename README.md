@@ -342,3 +342,39 @@ By city:
   Bengaluru: 84.92% (8343/9825)
   Mumbai: 83.60% (8316/9947)
 Worst cluster: Whitefield (74.46%)
+
+
+## E1. Decision memo
+**To:** Operations Director  
+**From:** Analytics & Data Intelligence  
+**Date:** 2026-12-30  
+**Subject:** Blinkit 10-Minute SLA Compliance (2–29 November 2026)
+
+## Decision Required
+Approve a targeted SLA recovery plan for Evening (19:00–21:00) orders and Whitefield to narrow the 5.74 percentage-point gap against the 90.0% target (<= 10 minutes), while keeping all eight dark-store clusters open.
+
+## What We Found
+Across 19,772 delivered orders (out of 20,432 cleaned orders), overall SLA compliance is 84.26% vs. the 90.0% target (-5.74 pp). Three patterns stand out:
+- **Day-part skew (not a whole-day bottleneck):** Evening (19:00–21:00) falls to 70.26% vs. the 90.0% target, whereas Morning (92.19%), Midday (92.62%), Afternoon (92.83%), and Night (92.89%) all exceed 90.0%.
+- **4-week decline:** Compliance dropped from 86.51% (Week 1) to 81.26% (Week 4), a -5.25 pp change vs. Week 1 and -8.74 pp vs. the 90.0% target.
+- **Cluster skew (not a city-wide collapse):** Bengaluru (84.92%) and Mumbai (83.60%) are both below 90.0%, but Whitefield (74.46%) is the primary outlier (-9.80 pp vs. the 84.26% portfolio average; next-lowest cluster is Lower Parel at 83.43%).
+
+## Evidence
+
+| Pattern | Verified Metric | Comparison / Benchmark | Interpretation |
+| :--- | :--- | :--- | :--- |
+| Day-part compliance | Evening (19–21): 70.26% (2,197 late / 7,387) | 90.0% target (-19.74 pp); Night: 92.89% | True bottleneck; off-peak day-parts are not bottlenecks |
+| 4-week trend | Week 1: 86.51% -> Week 4: 81.26% | -5.25 pp vs. Week 1; -8.74 pp vs. 90.0% target | Sustained weekly erosion across all four weeks |
+| Cluster skew | Whitefield: 74.46% (633 late / 2,478) | 84.26% portfolio avg (-9.80 pp); 90.0% target | Worst cluster, but closure is unsupported without economics |
+
+## Recommendation
+- **Rebalance** Evening (19:00–21:00) dispatch capacity and slot caps in Whitefield — Owner: Bengaluru Regional Ops Lead — Due: 2027-01-06.
+- **Audit** Fruits & Vegetables picking/packing flow (80.07% vs. 90.0% target) — Owner: Dark Store Ops Manager — Due: 2027-01-10.
+- **Retain** all eight clusters (reject closure recommendation) pending margin and capacity review — Owner: Operations Director — Due: 2027-01-15.
+
+## Next Steps
+- Pull rider shift logs, prep timestamps, and promotion calendars; cause unknown for Evening and 4-week declines from `orders_clean.csv` alone.
+- Re-run `pipeline.py` weekly to verify Week 5+ compliance against the 90.0% SLA target.
+
+## Limitations
+Covers 2–29 November 2026 only; excludes 660 cancelled orders from SLA timing; no staffing, rating, or profit-margin fields exist (cause unknown).
