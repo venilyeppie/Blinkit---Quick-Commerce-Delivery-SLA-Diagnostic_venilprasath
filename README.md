@@ -390,18 +390,6 @@ Covers 2–29 November 2026 only; excludes 660 cancelled orders from SLA timing;
 
 ## E3. Extension — X1: Distance-Bucket Analysis
 
-### Objective
-Bucket delivered orders by `distance_km` using `CASE WHEN` (`Under 1.0 km`, `1.0 to 1.5 km` inclusive of `1.5`, and `Over 1.5 km`), compare SLA compliance (`<= 10.0` minutes) across all clusters versus excluding the weakest cluster (**Whitefield**), and determine whether distance is a bottleneck on its own.
-
----
-
-### How the Exclusion Filter Works
-In the second query, `AND cluster <> 'Whitefield'` filters out rows where the cluster is `Whitefield` (`<>` means **not equal to**, the same as `!=`). This tests whether longer-distance orders still miss the 90.0% SLA target across the remaining seven clusters.
-
----
-
-### Results Summary (All Clusters vs. Excluding Whitefield)
-
 | Distance Bucket | All Delivered (`19,772`) | All On-Time | All Compliance | All Avg Min | Excl. Whitefield (`17,294`) | Excl. WF On-Time | Excl. WF Compliance | Excl. WF Avg Min | Change (pp) |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | **Under 1.0 km** | 10,339 | 9,413 | 91.04% | 6.80 | 10,023 | 9,129 | 91.08% | 6.78 | +0.04 |
