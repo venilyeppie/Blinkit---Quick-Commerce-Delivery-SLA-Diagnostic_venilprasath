@@ -385,3 +385,51 @@ Covers 2–29 November 2026 only; excludes 660 cancelled orders from SLA timing;
 * **What "84% compliance" means:** Out of `19,772` delivered orders (2–29 November 2026), `16,659` arrived in **10 minutes or less** (`84.26%`). The remaining `3,113` (`15.74%`) missed the promise, leaving the network **5.74 percentage points short** of the `90.0%` SLA target.
 * **Why an average under 8 minutes doesn't answer the promise:** The average delivery time is `7.68` minutes, which sounds fast. However, quick orders down to `2.6` minutes pull the average down and hide peak delays. During **Evening (19:00–21:00)**, compliance drops to `70.26%` (`2,197` late), and **Whitefield** drops to `74.46%` (`633` late). A `7.68`-minute average can look healthy while nearly 3 in 10 evening customers wait too long.
 * **What a 95% interval tells you:** Instead of one single number, it shows a realistic range for a store's typical performance. A **narrow range** signals steady, predictable deliveries; a **wide range** shows big swings between quiet hours (above `92%`) and evening rushes (`70.26%`). It highlights inconsistency, though it cannot guarantee every order arrives on time or prove why delays happen.
+
+
+
+## E3. Extension — X1: Distance-Bucket Analysis
+
+### Objective
+Bucket delivered orders by `distance_km` using `CASE WHEN` (`Under 1.0 km`, `1.0 to 1.5 km` inclusive of `1.5`, and `Over 1.5 km`), compare SLA compliance (`<= 10.0` minutes) across all clusters versus excluding the weakest cluster (**Whitefield**), and determine whether distance is a bottleneck on its own.
+
+---
+
+### How the Exclusion Filter Works
+In the second query, `AND cluster <> 'Whitefield'` filters out rows where the cluster is `Whitefield` (`<>` means **not equal to**, the same as `!=`). This tests whether longer-distance orders still miss the 90.0% SLA target across the remaining seven clusters.
+
+---
+
+### Results Summary (All Clusters vs. Excluding Whitefield)
+
+| Distance Bucket | All Delivered (`19,772`) | All On-Time | All Compliance | All Avg Min | Excl. Whitefield (`17,294`) | Excl. WF On-Time | Excl. WF Compliance | Excl. WF Avg Min | Change (pp) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Under 1.0 km** | 10,339 | 9,413 | 91.04% | 6.80 | 10,023 | 9,129 | 91.08% | 6.78 | +0.04 |
+| **1.0 to 1.5 km** | 5,545 | 4,548 | 82.02% | 8.15 | 4,822 | 3,933 | 81.56% | 8.19 | -0.46 |
+| **Over 1.5 km** | 3,888 | 2,698 | 69.39% | 9.36 | 2,449 | 1,752 | 71.54% | 9.16 | +2.15 |
+
+---
+
+### Key Calculations Explained
+
+1. **Whitefield's Share of `Over 1.5 km` Orders (`1,439` / `37.01%`)**
+   * All clusters (`Over 1.5 km`): `3,888` delivered orders
+   * Excluding Whitefield (`Over 1.5 km`): `2,449` delivered orders
+   * Difference: `3,888 - 2,449 = 1,439` Whitefield orders (`1,439 / 3,888 = 37.01%`)
+   * Other buckets: `10,339 - 10,023 = 316` (`Under 1.0 km`) and `5,545 - 4,822 = 723` (`1.0 to 1.5 km`), totaling `2,478` Whitefield delivered orders (`19,772 - 17,294 = 2,478`).
+
+2. **Overall Compliance Lift Excluding Whitefield (`+1.40 pp`)**
+   * All clusters: `16,659 / 19,772 = 84.26%`
+   * Excluding Whitefield: `14,814 / 17,294 = 85.66%`
+   * Difference: `85.66% - 84.26% = +1.40 pp`
+
+---
+
+### Conclusion
+**Yes — distance is a bottleneck in its own right.**
+* **Short-haul (`Under 1.0 km`)** is the only bucket meeting the 90.0% SLA target (`91.04%` overall; `91.08%` without Whitefield).
+* **Every non-short-haul bucket (`>= 1.0 km`) still misses the 90.0% target** even after removing Whitefield: `1.0 to 1.5 km` stays at `81.56%` (`-8.44 pp` vs. target) and `Over 1.5 km` stays at `71.54%` (`-18.46 pp` vs. target).
+* **Whitefield compounds the problem** because it accounts for `37.01%` of all `Over 1.5 km` orders (`1,439 / 3,888`), pulling the long-distance bucket down by `2.15 pp` and overall compliance down by `1.40 pp`.
+
+**Operational takeaway:** Fixing Whitefield alone will not bring SLA compliance to 90.0%; pair cluster and Evening (19:00–21:00) interventions with distance-based controls for orders over `1.0 km`.
+```
