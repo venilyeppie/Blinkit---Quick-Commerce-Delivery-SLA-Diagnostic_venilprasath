@@ -378,3 +378,10 @@ Across 19,772 delivered orders (out of 20,432 cleaned orders), overall SLA compl
 
 ## Limitations
 Covers 2–29 November 2026 only; excludes 660 cancelled orders from SLA timing; no staffing, rating, or profit-margin fields exist (cause unknown).
+
+
+## E2. Explainer
+
+* **What "84% compliance" means:** Out of `19,772` delivered orders (2–29 November 2026), `16,659` arrived in **10 minutes or less** (`84.26%`). The remaining `3,113` (`15.74%`) missed the promise, leaving the network **5.74 percentage points short** of the `90.0%` SLA target.
+* **Why an average under 8 minutes doesn't answer the promise:** The average delivery time is `7.68` minutes, which sounds fast. However, quick orders down to `2.6` minutes pull the average down and hide peak delays. During **Evening (19:00–21:00)**, compliance drops to `70.26%` (`2,197` late), and **Whitefield** drops to `74.46%` (`633` late). A `7.68`-minute average can look healthy while nearly 3 in 10 evening customers wait too long.
+* **What a 95% interval tells you:** Instead of one single number, it shows a realistic range for a store's typical performance. A **narrow range** signals steady, predictable deliveries; a **wide range** shows big swings between quiet hours (above `92%`) and evening rushes (`70.26%`). It highlights inconsistency, though it cannot guarantee every order arrives on time or prove why delays happen.
