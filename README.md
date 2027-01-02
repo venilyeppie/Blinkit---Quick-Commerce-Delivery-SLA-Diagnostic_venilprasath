@@ -420,4 +420,22 @@ Covers 2–29 November 2026 only; excludes 660 cancelled orders from SLA timing;
 * **Whitefield compounds the problem** because it accounts for `37.01%` of all `Over 1.5 km` orders (`1,439 / 3,888`), pulling the long-distance bucket down by `2.15 pp` and overall compliance down by `1.40 pp`.
 
 **Operational takeaway:** Fixing Whitefield alone will not bring SLA compliance to 90.0%; pair cluster and Evening (19:00–21:00) interventions with distance-based controls for orders over `1.0 km`.
-```
+
+
+## E4. AI-Use Log
+
+AI was used as a coding, SQL, and drafting assistant for this Blinkit 10-minute SLA project (2–29 November 2026). Every output was run and verified in Python/SQLite before submission.
+
+| Tool | Task | Prompt Summary | What It Got Wrong | What You Changed |
+| :--- | :--- | :--- | :--- | :--- |
+| Gemini | `pipeline.py` (cleaning & checks) | Build reconciliation, cleaning, and A3 summary script. | First draft missed city normalization, left 30 `test` rows, and omitted `dark_stores.csv` mapping for `cluster`. | Added `CITY_MAP`, dropped `test` rows, and wired `dark_stores.csv` to merge `cluster`. |
+| Gemini | E1 Decision memo | Draft ≤400-word memo with required headings and table. | Initial Python draft failed without local CSV path. | Supplied verified metrics (`84.26%`, `70.26%`, `74.46%`) and checked word count (299 words ex-table). |
+| Gemini | E2 Explainer | Explain 84% compliance, average, and 95% interval. | Project-based draft hit 239 words (over 200-word limit). | Trimmed text to 177 words while keeping key figures. |
+| Gemini | E3 (X1) Distance SQL | Generate `CASE WHEN` distance-bucket queries. | Early assumption claimed distance alone wasn't a bottleneck. | Ran SQLite queries; updated conclusion since `>= 1.0 km` still misses 90% without Whitefield. |
+
+### Validation Note
+* **Sources:** `orders_raw.csv` (20,702 rows), `dark_stores.csv`, and `orders_clean.csv` (20,432 rows; 19,772 delivered; 660 cancelled).
+* **AI Usage:** Used Gemini to draft `pipeline.py`, E1/E2 markdown, and `e3_distance_buckets.sql`.
+* **Manual Checks:** Ran `python pipeline.py` and verified outputs (`84.26%` overall, `84.92%` Bengaluru, `83.60%` Mumbai, `74.46%` Whitefield), executed both SQL queries in SQLite, and verified word counts.
+* **Changes Made:** Normalized city names, removed 30 `test` rows, joined `dark_stores.csv`, trimmed E2 under 200 words, and revised the E3 distance conclusion.
+* **Analysis Limits:** Covers 2–29 November 2026 only; excludes 660 cancelled orders from SLA timing; no staffing, prep-time, rating, or margin data (root causes unknown).
