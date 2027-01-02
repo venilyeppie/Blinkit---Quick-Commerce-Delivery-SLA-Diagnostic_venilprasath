@@ -424,18 +424,18 @@ Covers 2–29 November 2026 only; excludes 660 cancelled orders from SLA timing;
 
 ## E4. AI-Use Log
 
-AI was used as a coding, SQL, and drafting assistant for this Blinkit 10-minute SLA project (2–29 November 2026). Every output was run and verified in Python/SQLite before submission.
+Gemini assisted with coding, SQL, and drafting for this Blinkit 10-minute SLA project (2–29 November 2026). All outputs were executed and verified locally.
 
 | Tool | Task | Prompt Summary | What It Got Wrong | What You Changed |
 | :--- | :--- | :--- | :--- | :--- |
-| Gemini | `pipeline.py` (cleaning & checks) | Build reconciliation, cleaning, and A3 summary script. | First draft missed city normalization, left 30 `test` rows, and omitted `dark_stores.csv` mapping for `cluster`. | Added `CITY_MAP`, dropped `test` rows, and wired `dark_stores.csv` to merge `cluster`. |
-| Gemini | E1 Decision memo | Draft ≤400-word memo with required headings and table. | Initial Python draft failed without local CSV path. | Supplied verified metrics (`84.26%`, `70.26%`, `74.46%`) and checked word count (299 words ex-table). |
-| Gemini | E2 Explainer | Explain 84% compliance, average, and 95% interval. | Project-based draft hit 239 words (over 200-word limit). | Trimmed text to 177 words while keeping key figures. |
-| Gemini | E3 (X1) Distance SQL | Generate `CASE WHEN` distance-bucket queries. | Early assumption claimed distance alone wasn't a bottleneck. | Ran SQLite queries; updated conclusion since `>= 1.0 km` still misses 90% without Whitefield. |
+| Gemini | `pipeline.py` | Build cleaning, reconciliation, and summary script. | Missed city normalization, 30 `test` rows, and `dark_stores.csv` join. | Added `CITY_MAP`, dropped `test` rows, merged `dark_stores.csv`. |
+| Gemini | E1 Memo | Draft ≤400-word memo with required sections. | Initial script lacked local CSV path. | Supplied verified metrics; checked 299-word count. |
+| Gemini | E2 Explainer | Explain 84% compliance, average, and 95% interval. | Draft reached 239 words (over 200 limit). | Trimmed to 177 words with key figures. |
+| Gemini | E3 (X1) SQL | Write `CASE WHEN` distance-bucket queries. | Assumed distance alone wasn't a bottleneck. | Ran SQLite; revised conclusion (`>= 1.0 km` misses 90%). |
 
 ### Validation Note
-* **Sources:** `orders_raw.csv` (20,702 rows), `dark_stores.csv`, and `orders_clean.csv` (20,432 rows; 19,772 delivered; 660 cancelled).
-* **AI Usage:** Used Gemini to draft `pipeline.py`, E1/E2 markdown, and `e3_distance_buckets.sql`.
-* **Manual Checks:** Ran `python pipeline.py` and verified outputs (`84.26%` overall, `84.92%` Bengaluru, `83.60%` Mumbai, `74.46%` Whitefield), executed both SQL queries in SQLite, and verified word counts.
-* **Changes Made:** Normalized city names, removed 30 `test` rows, joined `dark_stores.csv`, trimmed E2 under 200 words, and revised the E3 distance conclusion.
-* **Analysis Limits:** Covers 2–29 November 2026 only; excludes 660 cancelled orders from SLA timing; no staffing, prep-time, rating, or margin data (root causes unknown).
+* **Sources:** `orders_raw.csv` (20,702 rows), `dark_stores.csv`, `orders_clean.csv` (20,432 rows; 19,772 delivered; 660 cancelled).
+* **AI Usage:** Gemini for `pipeline.py`, E1/E2 text, and E3 SQL.
+* **Manual Checks:** Ran `pipeline.py` and SQLite queries; verified word counts and metrics.
+* **Changes Made:** Normalized cities, dropped `test` rows, joined `dark_stores.csv`, trimmed E2, updated E3 conclusion.
+* **Analysis Limits:** 2–29 Nov 2026 only; excludes 660 cancelled orders; no staffing, prep-time, or margin data (causes unknown).
