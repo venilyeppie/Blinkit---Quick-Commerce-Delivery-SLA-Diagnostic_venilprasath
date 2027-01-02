@@ -424,21 +424,23 @@ Covers 2–29 November 2026 only; excludes 660 cancelled orders from SLA timing;
 
 ## E4. AI-Use Log
 
-Gemini assisted with coding, SQL, and drafting for this Blinkit 10-minute SLA project (2–29 November 2026). All outputs were executed and verified locally.
+Gemini assisted with coding, SQL, and documentation for this Blinkit 10-minute SLA project (2–29 November 2026). All outputs were executed and verified in Google Colab, SQLite, and GitHub (`main` branch).
 
 | Tool | Task | Prompt Summary | What It Got Wrong | What You Changed |
 | :--- | :--- | :--- | :--- | :--- |
-| Gemini | `pipeline.py` | Build cleaning, reconciliation, and summary script. | Missed city normalization, 30 `test` rows, and `dark_stores.csv` join. | Added `CITY_MAP`, dropped `test` rows, merged `dark_stores.csv`. |
+| Gemini | `clean.py` (A1) | Clean raw orders and reconcile against `dark_stores.csv`. | Initial draft lacked strict merge/status validation checks. | Added `store_id` `many_to_one` merge checks, `test_01` removal, and reconciliation summary (`20,702` → `20,432`). |
+| Gemini | `analysis.py` (A3) | Load `orders_clean.csv` into `qc.db` and compare SQL vs. pandas SLA. | Needed relative-path SQL file runner and diff checks. | Added `load_sqlite`, `run_sql_file`, and max absolute difference checks against `sql/a3_*.sql`. |
+| Gemini | `pipeline.py` (D3) | Build a reusable entry-point pipeline and Colab wrapper. | Missed `CITY_MAP` normalization, `test` row filtering, and hit `NameError: __file__` in Colab cells. | Added `CITY_MAP`, store merge, `runpy` wrapper with `Path.cwd()` fallback, and verified via `!python pipeline.py`. |
 | Gemini | E1 Memo | Draft ≤400-word memo with required sections. | Initial script lacked local CSV path. | Supplied verified metrics; checked 299-word count. |
-| Gemini | E2 Explainer | Explain 84% compliance, average, and 95% interval. | Draft reached 239 words (over 200 limit). | Trimmed to 177 words with key figures. |
-| Gemini | E3 (X1) SQL | Write `CASE WHEN` distance-bucket queries. | Assumed distance alone wasn't a bottleneck. | Ran SQLite; revised conclusion (`>= 1.0 km` misses 90%). |
+| Gemini | E3 (X1) SQL | Write `CASE WHEN` distance-bucket queries. | Assumed distance alone wasn't a bottleneck. | Ran `sql/e3_distance_buckets.sql` in SQLite; revised conclusion (`>= 1.0 km` misses 90%). |
+| Gemini | E5 / `README.md` | Align layout table, SQL headers, and run order on `main`. | Omitted `sql/e3_distance_buckets.sql` and verification SQL files in early drafts. | Listed all 13 `sql/*.sql` files, `dashboard_spec.md`, and `make_data.py` → `clean.py` → `pipeline.py` → `analysis.py` order. |
 
 ### Validation Note
-* **Sources:** `orders_raw.csv` (20,702 rows), `dark_stores.csv`, `orders_clean.csv` (20,432 rows; 19,772 delivered; 660 cancelled).
-* **AI Usage:** Gemini for `pipeline.py`, E1/E2 text, and E3 SQL.
-* **Manual Checks:** Ran `pipeline.py` and SQLite queries; verified word counts and metrics.
-* **Changes Made:** Normalized cities, dropped `test` rows, joined `dark_stores.csv`, trimmed E2, updated E3 conclusion.
-* **Analysis Limits:** 2–29 Nov 2026 only; excludes 660 cancelled orders; no staffing, prep-time, or margin data (causes unknown).
+- **Sources:** `make_data.py` (unchanged), `orders_raw.csv` (20,702 rows), `dark_stores.csv`, `orders_clean.csv` (20,432 rows; 19,772 delivered; 660 cancelled), and `qc.db`.
+- **AI Usage:** Gemini for `clean.py`, `analysis.py`, `pipeline.py`, SQL checks, E1/E3 drafts, and E4/E5 documentation.
+- **Manual Checks:** Ran `clean.py`, `pipeline.py`, `analysis.py`, and `sql/*.sql` queries; verified counts, word limits, and repository layout parity on `main`.
+- **Changes Made:** Kept `make_data.py` untouched, fixed Colab `__file__` handling in `pipeline.py`, noted `pipeline.py` (`order_id` dedup / `city != "test"`) vs. `clean.py` (`customer_id != "test_01"`) differences, and updated E3/E5 references.
+- **Analysis Limits:** Covers 2–29 Nov 2026 only; excludes 660 cancelled orders; no staffing, prep-time, or profit-margin fields (root causes remain unconfirmed).
 
 
 ## E5. Repository Quality & Run Order
