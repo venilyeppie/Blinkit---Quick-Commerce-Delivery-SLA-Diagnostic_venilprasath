@@ -439,3 +439,38 @@ Gemini assisted with coding, SQL, and drafting for this Blinkit 10-minute SLA pr
 * **Manual Checks:** Ran `pipeline.py` and SQLite queries; verified word counts and metrics.
 * **Changes Made:** Normalized cities, dropped `test` rows, joined `dark_stores.csv`, trimmed E2, updated E3 conclusion.
 * **Analysis Limits:** 2–29 Nov 2026 only; excludes 660 cancelled orders; no staffing, prep-time, or margin data (causes unknown).
+
+
+## E5. Repository Quality & Run Order
+
+### Files on `main`
+- `make_data.py` — Supplied data generator (unchanged; creates `dark_stores.csv` and `orders_raw.csv`).
+- `clean.py` — Cleans raw orders and creates `orders_clean.csv` (20,432 rows).
+- `pipeline.py` — Runs cleaning, reconciliation, and compliance summary.
+- `analysis.py` — Loads `qc.db` and runs SQL vs. pandas checks.
+- `dashboard_spec.md` — Tableau dashboard specification (5 worksheets, City filter, Top-N parameter).
+- `README.md` — Labels E1–E4 in order with matching metrics (`84.26%` overall, `70.26%` Evening, `74.46%` Whitefield).
+- `sql/` (each opens with a question comment):
+  - `a3_overall.sql` — Overall SLA compliance baseline.
+  - `a3_by_city.sql` — SLA compliance by city.
+  - `a3_by_week.sql` — Weekly SLA compliance trend (Weeks 1–4).
+  - `b1_time_of_day.sql` — SLA compliance and late orders by day-part.
+  - `b2_cluster_rank.sql` — Cluster ranking within each city by late rate.
+  - `b3_verify_1_categories.sql` — Cross-check for category compliance.
+  - `b3_verify_2_city_split.sql` — Cross-check for city split on weakest categories.
+  - `b3_verify_3_evening_split.sql` — Cross-check for Evening vs. other hours on weakest categories.
+  - `b4_verify_1_dayparts.sql` — Cross-check for day-part excess late orders.
+  - `b4_verify_2_clusters.sql` — Cross-check for cluster excess late orders.
+  - `b4_verify_3_city_category.sql` — Cross-check for city × category excess late orders.
+  - `b5_verify_evidence_checks.sql` — Cross-check for B5 mean-minute gap and CI inputs.
+  - `e3_distance_buckets.sql` — X1 distance-bucket compliance (all clusters vs. excluding Whitefield).
+
+### Clean-Checkout Run Order
+1. `python make_data.py`
+2. `python clean.py`
+3. `python pipeline.py`
+4. `python analysis.py` (and run `sql/e3_distance_buckets.sql` in SQLite).
+
+### Quality Checks
+- Relative paths only (no `/content/` or local paths).
+- No secrets, unused code, or commented-out script files.
